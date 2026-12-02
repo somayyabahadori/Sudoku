@@ -7,7 +7,7 @@ public class Sudoku {
 
     private static final Random hasard = new Random();
 
-    // Vérifie si un chiffre peut être placé dans une case
+    // vérifier si un chiffre peut être placé dans une case
     private static boolean estValide(int[][] grille, int ligne, int colonne, int chiffre) {
         for (int i = 0; i < TAILLE; i++) {
             if (grille[ligne][i] == chiffre || grille[i][colonne] == chiffre) {
@@ -26,7 +26,7 @@ public class Sudoku {
         return true;
     }
 
-    // Génère une grille complète avec le retour sur trace
+    // Génere une grille complète avec le backtracking
     private static boolean genererGrille(int[][] grille) {
         for (int ligne = 0; ligne < TAILLE; ligne++) {
             for (int colonne = 0; colonne < TAILLE; colonne++) {
@@ -55,8 +55,8 @@ public class Sudoku {
         return true;
     }
 
-    // compte les solutions, en s'arrêtant dès que "limite" est atteinte.
-    // Avec limite = 2 : renvoie 0, 1 ou 2 (2 signifie "au moins 2").
+    // compte les solutions en s'arrêtant dès que "limite" est atteinte
+    // avec limite = 2 : renvoie 0, 1 ou 2 (2 signifie "au moins 2")
     private static int compterSolutions(int[][] grille, int limite) {
         for (int ligne = 0; ligne < TAILLE; ligne++) {
             for (int colonne = 0; colonne < TAILLE; colonne++) {
@@ -98,8 +98,8 @@ public class Sudoku {
         }
     }
 
-    /*  supprime les cases une à une (ordre aléatoire) et annule
-     la suppression si la solution cesse d'être unique */
+    /*  supprime les case une à une (ordre aléatoire) et annule
+     la suppresion si la solution cesse d'être unique */
     private static void supprimerAvecUnicite(int[][] grille) {
         int[] cases = new int[TAILLE * TAILLE];
         for (int i = 0; i < cases.length; i++) {
@@ -196,4 +196,3 @@ public class Sudoku {
                 + " | solutions (max 2) : " + compterSolutions(copier(unique), 2));
     }
 }
-
